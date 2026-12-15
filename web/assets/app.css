@@ -1,0 +1,108 @@
+/* Embroidery stitch-count pricing and zari karigar ledger — the few components
+   the shared kit does not carry: the status chips on the zari board, the counts
+   strip, the verdict panel that names what cannot be settled, and the tables.
+   Everything is built from the kit's own tokens so light and dark both work
+   without a second set of colours. */
+
+/* The shared kit gives .row2 a display of its own, and any author rule for
+   display beats the browser's [hidden] { display: none }. Without this, a row
+   the script hides stays on the page — which here meant an "against issue"
+   picker showing beside a plain cash advance. */
+[hidden] { display: none !important; }
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h2.sub, .panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel h2.sub { font-size: 1.1rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.btn:disabled:hover { filter: none; }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 104px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); }
+.counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); }
+.counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); }
+.counts .c.green .n { color: var(--ok); }
+.counts .c.grey { border-left: 3px solid var(--line-2); }
+
+/* status chip */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.green::before { background: var(--ok); }
+
+/* the pricing basis of a job, never implied */
+.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2);
+  color: var(--tool-text); }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table.board { min-width: 820px; }
+table.board td.mono { font-family: var(--mono); font-size: .8rem; }
+table.board td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+table.board tr.gone td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+table.board td.acts { white-space: nowrap; }
+table.board button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
+table.board button.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+/* what cannot be settled, said loudly */
+.verdict { border-radius: var(--radius); border: 1px solid var(--line); padding: 18px 20px; margin: 4px 0 16px; }
+.verdict.no { border-color: color-mix(in srgb, var(--bad) 45%, var(--line));
+  background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.verdict.unknown { border-color: var(--line-2); background: var(--surface-2); }
+.verdict .k { font-size: .76rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.verdict .v { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 4px; line-height: 1.15; }
+.verdict.no .v { color: var(--bad); }
+.verdict .sub { font-size: .9rem; color: var(--ink-2); margin-top: 4px; }
+.reasons { list-style: none; padding: 0; margin: 14px 0 0; }
+.reasons li { font-size: .88rem; color: var(--ink-2); padding: 9px 0; border-top: 1px solid var(--line); }
+.reasons li .what { font-weight: 700; color: var(--ink); }
+
+/* the karigar's slip, as the tool prints it */
+#a-slip-out { font-family: var(--mono); font-size: .78rem; line-height: 1.5; white-space: pre;
+  overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 16px 18px; margin: 14px 0 0; }
+
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 28ch; }
+#data-file-full { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+@media (max-width: 620px) {
+  /* Two date inputs side by side are unreadable at phone width, and a date
+     input will not shrink below its own controls. */
+  .row2, .row3 { grid-template-columns: 1fr; }
+  .counts .c { flex-basis: calc(50% - 5px); }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, .hero .lede, .hero .who { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  #a-slip-out { border: none; background: none; padding: 0; }
+}

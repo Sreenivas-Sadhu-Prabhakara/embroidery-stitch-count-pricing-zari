@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Embroidery Stitch-Count Pricing &amp; Zari Karigar Ledger · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for embroidery units: price jobs per 1000 stitches, per motif or per head-hour; issue zari to karigars by weight; weigh both returns; and pay dues net of advances and any material shortfall — with a slip the karigar can check. A missing weighing is never treated as a total loss.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Zari Karigar Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Textiles &amp; embroidery · India</p>
+    <h1>Embroidery stitch-count pricing and zari karigar ledger</h1>
+    <p class="lede">An embroidery unit quotes the same garment three different ways and hands out gold- and silver-wrapped thread by weight. Both halves end up in one figure: what a karigar is paid this week. This prices the job on one basis, accounts for every milligram of zari, and prints a slip the karigar can check themselves.</p>
+    <div class="who">
+      <span class="pill">Schiffli, multi-head, aari and zardozi units and job-workers</span>
+      <span class="pill reg">Weights in whole milligrams · money in whole paise</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The one thing to know about this tool</h2>
+    <p><strong>A return weighing that nobody recorded makes the shortfall unknown — not total.</strong></p>
+    <p>That sentence is the whole design. When zari comes back from a karigar there are two weighings to do: the thread that went into the piece, and the waste handed back loose. If one of them never happens, the arithmetic has a hole in it. The dangerous thing a tool can do at that moment is treat the un-weighed return as nothing and call the entire issued weight short — because on gold zari that is more than a month's wages, taken off a person because of a blank line in a register.</p>
+    <p>So this tool keeps <em>not weighed</em> and <em>weighed at nought</em> as two different facts. A weighing of nought grams is a reading: somebody put the katran on the scales and saw zero, the balance closes, and the shortfall is recoverable. No weighing at all is a job somebody still has to do: the shortfall is reported as unknown, the reason is printed in words where the figure would have been, the deduction is <strong>refused</strong> by the register, and the karigar's dues are left alone.</p>
+
+    <h2>What it does</h2>
+
+    <h3>Prices a job on one basis, and keeps the three apart</h3>
+    <p>Embroidery is quoted three ways and they are not interchangeable:</p>
+    <ul>
+      <li><strong>Per 1000 stitches</strong> — machine work, off the counter on the Schiffli or multi-head at the end of a design.</li>
+      <li><strong>Per motif</strong> — hand work: so much a buti, a flower, a border repeat. Aari and zardozi are usually quoted this way.</li>
+      <li><strong>Per head-hour</strong> — machine time rather than output; a six-head machine run for ninety minutes is 540 head-minutes.</li>
+    </ul>
+    <p>The basis and the rate are <strong>frozen on the job when it is opened</strong>. Work booked against it must name the same basis and carry the quantity that basis counts, and anything else is refused rather than converted — because there is no honest conversion between a motif and a thousand stitches, and silently applying one is how a job gets under-priced or a karigar over-paid. Every quote and every slip says which basis produced the figure and shows the arithmetic.</p>
+
+    <h3>Accounts for every milligram of zari</h3>
+    <p>Material is issued against a job and weighed back in two parts. The identity the tool exists to prove is:</p>
+    <pre>issued = returned as work + returned as waste + permissible wastage + shortfall</pre>
+    <p>It closes exactly, in whole milligrams, and the slip prints it with the numbers in so the karigar can add it up on paper. A job can be returned across as many weighings as it takes — two lots of katran on two days is two lines, and the totals are the sum of them. A weighing that would make the returns heavier than the issue is refused as a scale error rather than netted off into a negative.</p>
+
+    <h3>Freezes the permissible wastage when the material goes out</h3>
+    <p>This is the second place a tool can quietly take money off somebody. A unit's wastage norm changes — a buyer audit tightens it, a panel renegotiates it. If the allowance were read from today's setting, tightening it next month would reach back and <em>increase</em> a karigar's shortfall on work already finished and already weighed.</p>
+    <p>So the allowance is <strong>snapshotted onto the issue line</strong>, with the operator's own statement of where it came from, and read from there ever after. Changing the default afterwards has no effect on any issue already made. There is a test for exactly that.</p>
+
+    <h3>Pays dues net of advances and any shortfall</h3>
+    <p>One account per karigar: work earned, cash advances, payments, and shortfall recovered. Every figure is derived by replaying the register's lines — there is no stored running total anywhere, because a stored total and the lines behind it can disagree, and when they do it is the stored total people act on.</p>
+
+    <h3>Prints a slip the karigar can check</h3>
+    <p>A deduction a karigar cannot check is a deduction a karigar cannot dispute. The slip carries the issued weight, <em>every</em> return weighing with the line number it was recorded on, the allowance and the operator's stated basis for it, the shortfall, the rate applied to it, the resulting dues, and the arithmetic laid out. Where a weighing is missing it says so in those words, in the place the figure would have been, and says that nothing has been deducted.</p>
+
+    <h2>A worked example</h2>
+    <p>Rafiq Ansari, code <code>KR-1</code>, zardozi. Job <code>JOB-7</code>, a bridal dupatta border, quoted <strong>per 1000 stitches at ₹120.00</strong>. 12 g of gold zari goes out on 1 May with a 2% permissible wastage, the unit's own norm agreed with its karigar panel. The machine reports 48,000 stitches. The piece comes back on the 6th; the zari on it weighs 9.2 g and the katran weighs 1.5 g.</p>
+    <pre>work      48000 stitches / 1000 x 120.00            = 5760.00
+
+zari      issued                        12.000 g
+          returned as work               9.200 g   line 6
+          returned as waste              1.500 g   line 7
+          permissible wastage            0.240 g   2.00% of the issue
+          SHORTFALL                      1.060 g
+          check: 12.000 = 9.200 + 1.500 + 0.240 + 1.060 g
+
+          1.060 g short x 4.20 per gram             =    4.45
+
+dues      work earned                               = 5760.00
+          less zari shortfall recovered             =   -4.45
+          less cash advanced (before Eid)           =-2000.00
+          NET PAYABLE                               = 3755.55</pre>
+    <p>Now take away one line. If nobody weighs the katran, the slip reads:</p>
+    <pre>          returned as waste          NOT WEIGHED
+          permissible wastage    not applied yet
+          SHORTFALL                 NOT COMPUTED
+          *** issue 2 (job JOB-7): the waste coming back has NOT
+          *** been weighed. The shortfall is unknown, not total —
+          *** nothing has been deducted
+          *** A missing weighing is NOT a nil return. The
+          *** shortfall on this issue is unknown, not 12.000 g,
+          *** and nothing has been deducted for it.
+
+dues      NET PAYABLE                               = 5760.00</pre>
+    <p>The karigar is owed every rupee the work earned, the slip is stamped <em>not final</em>, and the register will not accept a deduction against that issue until somebody weighs the katran.</p>
+
+    <h2>Who it's for</h2>
+    <p>Machine embroidery units (Schiffli, multi-head) and hand units (aari, zardozi) in India, and the job-workers who take their work. Anywhere a unit prices by stitch count, motif or head-hour and issues zari, dabka or stones to karigars by weight — Bareilly, Surat, Lucknow, Delhi, Mumbai — and anywhere the alternative is a notebook only one person can read.</p>
+
+    <h2>Figures, and where this tool ships none</h2>
+
+    <h3>Permissible wastage: nothing is seeded, ever</h3>
+    <p><strong>This tool ships no permissible-wastage figures at all</strong>, and that is deliberate. Wastage on zari is a trade norm, not a rule of law. It varies by technique — zardozi is not aari is not Schiffli — by material, by the unit, and by what the karigar panel or the buyer has agreed. We found no published figure we could attribute to a named source, and an authoritative-looking wrong figure here would come straight out of a person's wages.</p>
+    <p>So the allowance is yours to set, per job, and the issue is <strong>refused</strong> until you have written down where your figure comes from and when it was set. That note is printed on the karigar's slip beside the allowance, which is the point: the person being docked can see whose norm it is.</p>
+
+    <h3>The value of a gram</h3>
+    <p>Also yours. The rate a shortfall is recovered at is the day's market price of the metal, which no tool can know; you enter it, it is snapshotted onto the deduction line with the figure you used, and it is printed on the slip.</p>
+
+    <h3>No statutory rates, because none are claimed</h3>
+    <p>This tool asserts no tax rate, no minimum wage and no statutory deduction limit, and it does not decide whether your karigars are employees or job-workers. That question has real consequences — for wage law, for provident fund, for how much may lawfully be deducted from wages — and it turns on facts about your unit that a register cannot see. Take the figures here to whoever advises you.</p>
+
+    <h2>What it deliberately does not do</h2>
+    <ul>
+      <li><strong>It does not decide how much may lawfully be deducted.</strong> It computes what is short and what that is worth at your rate. Whether you may take it out of a person's wages, and how much of it, is a question for the law that applies to you.</li>
+      <li><strong>It does not value your stock.</strong> It accounts for material issued and returned against jobs, not for everything on the shelf.</li>
+      <li><strong>It does not send anything anywhere.</strong> No SMS, no WhatsApp, no account, no sync, no telemetry.</li>
+      <li><strong>It does not edit or delete.</strong> A mistake is corrected by a reversal — a new line naming the one it cancels, carrying your reason — and both stay on the record.</li>
+    </ul>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o embroidery-stitch-count-pricing-zari .
+./embroidery-stitch-count-pricing-zari
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./embroidery-stitch-count-pricing-zari -addr 127.0.0.1:8613 -data ~/zari.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your unit's name, <strong>the karigar roll — names, phone numbers and the technique each works — and what each person is owed</strong>. That is personal data about low-paid workers, so: the file is written with owner-only permissions (mode 600), it stays on your machine, and the tool makes <strong>no outbound network call of any kind</strong>. A downloaded slip is named by the karigar's code, never their name.</p>
+    <p>Anyone who can log in as the user that runs the tool, or who can read that file or a backup of it, can read the roll and the dues. Keep it where only the people who run the unit's payments can reach it, and treat a backup copy the same way.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Three pricing bases, kept apart</h3>
+        <p>Per 1000 stitches, per motif, per head-hour. Chosen once, frozen on the job, named on every quote and every slip. A per-motif job handed a stitch count is refused, not converted.</p>
+      </div>
+      <div class="feat">
+        <h3>A missing weighing is never a total loss</h3>
+        <p>Not weighed and weighed at nought are different facts. An un-weighed return makes the shortfall unknown, blocks the deduction, and says so on the slip and at the top of the board.</p>
+      </div>
+      <div class="feat">
+        <h3>Whole milligrams and whole paise</h3>
+        <p>No floating-point arithmetic anywhere — not in Go, not in the browser. Weights and amounts cross the interface as text and are parsed once into integers. Rounding is half away from zero, stated on the slip and tested.</p>
+      </div>
+      <div class="feat">
+        <h3>The allowance is frozen at issue</h3>
+        <p>Snapshotted onto the issue line with your stated source. Change your default tomorrow and nothing already issued moves.</p>
+      </div>
+      <div class="feat">
+        <h3>Append-only, replayed, never stored</h3>
+        <p>No edit path and no delete path. Corrections are reversals that name what they cancel. Every balance is recomputed from the lines, and a hand-edited amount is reported rather than totalled.</p>
+      </div>
+      <div class="feat">
+        <h3>A slip the karigar can check</h3>
+        <p>Issued weight, both weighings with their line numbers, the allowance and its basis, the shortfall, the rate, the dues — and the arithmetic written out, 62 columns, prints on half a sheet.</p>
+      </div>
+      <div class="feat">
+        <h3>Returned across two weighings</h3>
+        <p>Katran on Monday and the rest on Wednesday is two lines, both on the slip, both in the total. A weighing heavier than the issue is refused.</p>
+      </div>
+      <div class="feat">
+        <h3>Worst first</h3>
+        <p>The board puts the issues nobody can settle at the top, never at the bottom. An empty list never reads as "all clear" while a weighing is outstanding.</p>
+      </div>
+      <div class="feat">
+        <h3>Offline, and local</h3>
+        <p>One binary, one JSON file, loopback only. No account, no telemetry, no update check, no third-party script or font.</p>
+      </div>
+    </div>
+
+    <h2>Companion tools in Open MSME</h2>
+    <p>Three other tools in this catalogue cover the neighbouring parts of a textile unit's week. They use the same disciplines — a rate or a norm snapshotted at the moment it is applied, append-only lines, money in whole paise — and they do not overlap with this one:</p>
+    <pre>Handloom Piece-Rate Wage Register — yarn issued to weavers, pieces received,
+  piece-rate dues net of advances, printed payment slip
+  https://sreenivas-sadhu-prabhakara.github.io/handloom-piece-rate-wage-register/
+
+Artisan Payment &amp; Wage Ledger — one append-only account per artisan, and
+  reconciliation against the UPI, GCash or bank payout file
+  https://sreenivas-sadhu-prabhakara.github.io/artisan-payment-wage-ledger/
+
+Dye House Recipe &amp; Batch-Lot Manager — recipes, batch cards, what was actually
+  weighed against target, shade matching by colour difference
+  https://sreenivas-sadhu-prabhakara.github.io/dye-house-recipe-batch-lot-manager/</pre>
+
+    <div class="note">
+      <p><strong>This is a register and a calculator, not a decision about anybody's wages.</strong> It knows only what you typed in: material you did not record cannot appear, and a weight entered wrongly stays wrong until a correcting line is written. It does not make you compliant with anything, and it does not tell you what you may lawfully deduct from a worker's pay.</p>
+      <p>Every permissible-wastage figure and every rate per gram in it is <strong>yours</strong>, entered by you, carrying your own note of where it came from. This tool ships none and asserts none. Agree your norms with the people they apply to, and check what the law where you are allows to be deducted from wages before you deduct anything.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

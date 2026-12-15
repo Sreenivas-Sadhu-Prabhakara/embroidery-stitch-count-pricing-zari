@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Embroidery Stitch-Count Pricing &amp; Zari Karigar Ledger · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Zari Karigar Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Textiles &amp; embroidery · India</p>
+    <h1>Embroidery stitch-count pricing and zari karigar ledger</h1>
+    <p class="lede">Price each job per thousand stitches, per motif or per head-hour — one basis, fixed when the job is opened. Issue zari by weight, weigh both returns back, and pay the karigar net of advances and any shortfall, on a slip they can check themselves.</p>
+    <div class="who">
+      <span class="pill">Schiffli, multi-head, aari and zardozi units and job-workers</span>
+      <span class="pill reg">Weights in whole milligrams · money in whole paise</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Zari out and short</button>
+    <button type="button" data-tab="jobs" aria-pressed="false">Price &amp; book work</button>
+    <button type="button" data-tab="zari" aria-pressed="false">Issue &amp; weigh zari</button>
+    <button type="button" data-tab="account" aria-pressed="false">Karigar account</button>
+    <button type="button" data-tab="register" aria-pressed="false">The register</button>
+    <button type="button" data-tab="settings" aria-pressed="false">People &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>What zari is out, and what is short</h2>
+    <div class="counts" id="board-counts"></div>
+    <p class="hint">Issues whose shortfall nobody can compute yet come first. An un-weighed return is not a shortfall of nothing and it is not a shortfall of everything — it is a weighing somebody still has to do, and until it is done this tool will not price it.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Status</th><th>Issue</th><th>Karigar</th><th>Material</th>
+            <th class="num">Issued g</th><th class="num">Work g</th><th class="num">Waste g</th>
+            <th class="num">Allowed g</th><th class="num">Short g</th><th>Recovered</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No material has been issued yet. Open a job, then issue zari against it.</p>
+    <div id="board-pending"></div>
+  </section>
+
+  <!-- ───────── jobs and pricing ───────── -->
+  <section class="card panel" id="panel-jobs" hidden>
+    <h2>Price a job before you quote it</h2>
+    <p class="hint">Nothing is written here. The three bases are not interchangeable: the same garment costs three different amounts, so pick the one you are actually quoting on.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="q-basis">Priced on</label>
+        <select id="q-basis">
+          <option value="stitch-1000">per 1000 stitches</option>
+          <option value="motif">per motif</option>
+          <option value="head-hour">per head-hour</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="q-rate">Rate <span class="hint">rupees, <span id="q-rate-unit">per 1000 stitches</span></span></label>
+        <div class="inp"><input type="text" id="q-rate" inputmode="decimal" placeholder="120.00"></div>
+      </div>
+      <div class="field">
+        <label for="q-count"><span id="q-count-label">Stitches</span> <span class="hint">whole number</span></label>
+        <div class="inp"><input type="text" id="q-count" inputmode="numeric" placeholder="48000"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="q-go">Price it</button></div>
+    <div id="q-out"></div>
+
+    <h3 class="sub">Open a job</h3>
+    <p class="hint">The basis and the rate are frozen on the job when it is opened. Work booked against it must use the same basis — this tool will not re-cost a per-motif job per thousand stitches.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="j-karigar">Karigar</label>
+        <select id="j-karigar"></select>
+      </div>
+      <div class="field">
+        <label for="j-id">Job reference</label>
+        <div class="inp"><input type="text" id="j-id" placeholder="JOB-2026-0007"></div>
+      </div>
+      <div class="field">
+        <label for="j-date">Opened on</label>
+        <div class="inp"><input type="date" id="j-date"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="j-design">Design <span class="hint">what it is</span></label>
+        <div class="inp"><input type="text" id="j-design" placeholder="bridal dupatta border"></div>
+      </div>
+      <div class="field">
+        <label for="j-technique">Technique</label>
+        <div class="inp"><input type="text" id="j-technique" placeholder="zardozi"></div>
+      </div>
+      <div class="field">
+        <label for="j-basis">Priced on <span class="hint">frozen on this job</span></label>
+        <select id="j-basis">
+          <option value="stitch-1000">per 1000 stitches</option>
+          <option value="motif">per motif</option>
+          <option value="head-hour">per head-hour</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="j-rate">Rate <span class="hint">rupees, <span id="j-rate-unit">per 1000 stitches</span></span></label>
+        <div class="inp"><input type="text" id="j-rate" inputmode="decimal" placeholder="120.00"></div>
+      </div>
+      <div class="field">
+        <label for="j-note">Note</label>
+        <div class="inp"><input type="text" id="j-note" placeholder="buyer's own thread"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="j-go">Open the job</button></div>
+
+    <h3 class="sub">Book work on a job</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="w-job">Job</label>
+        <select id="w-job"></select>
+      </div>
+      <div class="field">
+        <label for="w-count"><span id="w-count-label">Count</span></label>
+        <div class="inp"><input type="text" id="w-count" inputmode="numeric"></div>
+      </div>
+      <div class="field">
+        <label for="w-date">Done on</label>
+        <div class="inp"><input type="date" id="w-date"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="w-note">Note</label>
+      <div class="inp"><input type="text" id="w-note" placeholder="machine 3, second run"></div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="w-go">Book the work</button></div>
+    <p class="hint" id="w-basis-note"></p>
+
+    <h3 class="sub">Jobs on the register</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="jobs-table">
+        <thead>
+          <tr><th>Job</th><th>Karigar</th><th>Priced on</th><th class="num">Rate</th><th class="num">Count</th><th class="num">Earned</th><th class="num">Zari out g</th><th>State</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="jobs-empty" hidden>No jobs yet.</p>
+  </section>
+
+  <!-- ───────── zari ───────── -->
+  <section class="card panel" id="panel-zari" hidden>
+    <h2>Issue zari against a job</h2>
+    <p class="hint">The permissible wastage is <strong>snapshotted onto this issue</strong> and read from it ever after. Changing your default tomorrow cannot widen or narrow what this karigar is held to on work already done.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="i-job">Job</label>
+        <select id="i-job"></select>
+      </div>
+      <div class="field">
+        <label for="i-material">Material</label>
+        <div class="inp"><input type="text" id="i-material" list="materials" placeholder="gold zari"></div>
+        <datalist id="materials"></datalist>
+      </div>
+      <div class="field">
+        <label for="i-date">Issued on</label>
+        <div class="inp"><input type="date" id="i-date"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="i-issued">Weight issued <span class="hint">grams, to the milligram</span></label>
+        <div class="inp"><input type="text" id="i-issued" inputmode="decimal" placeholder="12.000"></div>
+      </div>
+      <div class="field">
+        <label for="i-allowance-kind">Permissible wastage</label>
+        <select id="i-allowance-kind">
+          <option value="percent">a percentage of the issue</option>
+          <option value="flat">a flat weight</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="i-allowance"><span id="i-allowance-label">Per cent</span> <span class="hint">your figure, not ours</span></label>
+        <div class="inp"><input type="text" id="i-allowance" inputmode="decimal" placeholder="2"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="i-basis">Where this allowance comes from <span class="hint">required — it comes out of a person's wages</span></label>
+      <div class="inp"><input type="text" id="i-basis" placeholder="unit norm agreed with the karigar panel, set 2026-04-01"></div>
+    </div>
+    <div class="field">
+      <label for="i-note">Note</label>
+      <div class="inp"><input type="text" id="i-note" placeholder="2 reels, weighed on the counter scale"></div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="i-go">Issue the material</button></div>
+    <p class="note">This tool ships <strong>no permissible wastage figures at all</strong>. Wastage on zari is a trade norm, not a rule of law: it varies by technique, by material, by unit and by what your karigar panel has agreed. A figure typed in here that nobody can account for is a figure that comes out of somebody's wages, so the issue is refused until you have said where yours came from.</p>
+
+    <h2 class="sub">Weigh what comes back</h2>
+    <p class="hint">Two weighings close the account on an issue: the zari that went into the piece, and the waste handed back. Weigh both. A reading of nought grams is a reading and goes in as one — leaving a weighing out is not the same thing and this tool will not treat it as one.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="z-issue">Issue</label>
+        <select id="z-issue"></select>
+      </div>
+      <div class="field">
+        <label for="z-weighing">This weighing is of</label>
+        <select id="z-weighing">
+          <option value="work">the zari on the piece</option>
+          <option value="waste">the waste handed back</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="z-weight">Weight <span class="hint">grams, to the milligram</span></label>
+        <div class="inp"><input type="text" id="z-weight" inputmode="decimal" placeholder="9.200"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="z-date">Weighed on</label>
+        <div class="inp"><input type="date" id="z-date"></div>
+      </div>
+      <div class="field">
+        <label for="z-note">Note</label>
+        <div class="inp"><input type="text" id="z-note" placeholder="second lot of katran"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" type="button" id="z-go">Record the weighing</button>
+      <button class="btn" type="button" id="z-close">Mark the job handed back</button>
+    </div>
+    <div id="z-out"></div>
+  </section>
+
+  <!-- ───────── account ───────── -->
+  <section class="card panel" id="panel-account" hidden>
+    <h2>What a karigar is owed</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="a-karigar">Karigar</label>
+        <select id="a-karigar"></select>
+      </div>
+      <div class="field">
+        <label for="a-date">Dated</label>
+        <div class="inp"><input type="date" id="a-date"></div>
+      </div>
+    </div>
+    <div id="a-summary"></div>
+    <div id="a-pending"></div>
+
+    <h3 class="sub">Advance, payment, or recover a shortfall</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="m-kind">Line</label>
+        <select id="m-kind">
+          <option value="advance">cash advance to the karigar</option>
+          <option value="payment">payment to the karigar</option>
+          <option value="deduction">recover a zari shortfall</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-amount"><span id="m-amount-label">Amount</span> <span class="hint">rupees</span></label>
+        <div class="inp"><input type="text" id="m-amount" inputmode="decimal" placeholder="2000.00"></div>
+      </div>
+      <div class="field">
+        <label for="m-date">On</label>
+        <div class="inp"><input type="date" id="m-date"></div>
+      </div>
+    </div>
+    <div class="row2" id="m-issue-row" hidden>
+      <div class="field">
+        <label for="m-issue">Against issue</label>
+        <select id="m-issue"></select>
+      </div>
+      <div class="field">
+        <label for="m-note2">Note</label>
+        <div class="inp"><input type="text" id="m-note2" placeholder="market rate on the day"></div>
+      </div>
+    </div>
+    <div class="field" id="m-note-row">
+      <label for="m-note">Note</label>
+      <div class="inp"><input type="text" id="m-note" placeholder="before Eid"></div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="m-go">Write the line</button></div>
+
+    <h3 class="sub">Statement</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="a-lines">
+        <thead><tr><th>Line</th><th>Dated</th><th>What</th><th class="num">Effect</th><th class="num">Running</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">The karigar's slip</h3>
+    <p class="hint">Everything behind the figure: what went out, every weighing that came back with its line number, the allowance and where it came from, the shortfall, the rate applied, and the arithmetic laid out so it can be checked on paper.</p>
+    <div class="btnrow">
+      <button class="btn" type="button" id="a-slip">Show the slip</button>
+      <button class="btn" type="button" id="a-print">Print</button>
+    </div>
+    <pre id="a-slip-out" hidden></pre>
+  </section>
+
+  <!-- ───────── register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>The register, line by line</h2>
+    <p class="hint">Append-only. There is no edit here and no delete: a mistake is corrected by a reversal — a new line naming the one it cancels and carrying your reason — and both stay on the record. Every total in this tool is worked out by replaying these lines.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="r-table">
+        <thead><tr><th>Line</th><th>Kind</th><th>Dated</th><th>Written</th><th>Karigar</th><th>What</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="r-empty" hidden>Nothing written yet.</p>
+
+    <h3 class="sub">Reverse a line</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="v-seq">Line number</label>
+        <div class="inp"><input type="text" id="v-seq" inputmode="numeric"></div>
+      </div>
+      <div class="field">
+        <label for="v-reason">Reason <span class="hint">required</span></label>
+        <div class="inp"><input type="text" id="v-reason" placeholder="weighed before the scale was tared"></div>
+      </div>
+      <div class="field">
+        <label for="v-date">On</label>
+        <div class="inp"><input type="date" id="v-date"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="v-go">Write the reversal</button></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>The unit</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="s-name">Unit name <span class="hint">printed at the head of every slip</span></label>
+        <div class="inp"><input type="text" id="s-name" placeholder="Noor Zari Works"></div>
+      </div>
+      <div class="field">
+        <label for="s-place">Place</label>
+        <div class="inp"><input type="text" id="s-place" placeholder="Bareilly, Uttar Pradesh"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="s-go">Save</button></div>
+
+    <h3 class="sub">The karigar roll</h3>
+    <p class="hint">Names and phone numbers stay in your data file on this machine. The register refers to people by code, so correcting a spelling here never touches a line of it.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="k-code">Code</label>
+        <div class="inp"><input type="text" id="k-code" placeholder="KR-04"></div>
+      </div>
+      <div class="field">
+        <label for="k-name">Name</label>
+        <div class="inp"><input type="text" id="k-name" placeholder="Rafiq Ansari"></div>
+      </div>
+      <div class="field">
+        <label for="k-phone">Phone</label>
+        <div class="inp"><input type="text" id="k-phone" placeholder="optional"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="k-technique">Technique</label>
+        <div class="inp"><input type="text" id="k-technique" placeholder="zardozi"></div>
+      </div>
+      <div class="field">
+        <label for="k-note">Note</label>
+        <div class="inp"><input type="text" id="k-note" placeholder="optional"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="k-go">Add or correct</button></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="k-table">
+        <thead><tr><th>Code</th><th>Name</th><th>Technique</th><th>Phone</th><th>Note</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Your default permissible wastage</h3>
+    <p class="hint">A convenience so you do not retype the figure on every issue. It is <strong>copied onto an issue</strong> at the moment the material goes out; changing it here never reaches an issue already made. Nothing is seeded: these are your figures and your sources.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="d-material">Material</label>
+        <div class="inp"><input type="text" id="d-material" placeholder="gold zari"></div>
+      </div>
+      <div class="field">
+        <label for="d-technique">Technique</label>
+        <div class="inp"><input type="text" id="d-technique" placeholder="zardozi"></div>
+      </div>
+      <div class="field">
+        <label for="d-kind">Expressed as</label>
+        <select id="d-kind">
+          <option value="percent">a percentage of the issue</option>
+          <option value="flat">a flat weight in grams</option>
+        </select>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="d-allowance">Figure</label>
+        <div class="inp"><input type="text" id="d-allowance" inputmode="decimal" placeholder="2"></div>
+      </div>
+      <div class="field">
+        <label for="d-basis">Where it comes from <span class="hint">required</span></label>
+        <div class="inp"><input type="text" id="d-basis" placeholder="agreed with the karigar panel"></div>
+      </div>
+      <div class="field">
+        <label for="d-set">Set on</label>
+        <div class="inp"><input type="date" id="d-set"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="d-go">Add this default</button></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="d-table">
+        <thead><tr><th>Material</th><th>Technique</th><th>Allowance</th><th>Where it comes from</th><th>Set on</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="d-empty" hidden>No defaults set. You will be asked for the figure and its source on each issue.</p>
+
+    <h3 class="sub">What a gram is worth</h3>
+    <p class="hint">Used only when you recover a shortfall from dues, and snapshotted onto that deduction with the figure you used. Nothing is seeded here either — the price of a gram of zari is the day's market, not something a tool can know.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="t-material">Material</label>
+        <div class="inp"><input type="text" id="t-material" placeholder="gold zari"></div>
+      </div>
+      <div class="field">
+        <label for="t-rate">Rupees per gram</label>
+        <div class="inp"><input type="text" id="t-rate" inputmode="decimal" placeholder="4.20"></div>
+      </div>
+      <div class="field">
+        <label for="t-set">Set on</label>
+        <div class="inp"><input type="date" id="t-set"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="t-basis">Where it comes from <span class="hint">required</span></label>
+      <div class="inp"><input type="text" id="t-basis" placeholder="supplier invoice of 2026-05-02"></div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="t-go">Add this rate</button></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="t-table">
+        <thead><tr><th>Material</th><th class="num">Per gram</th><th>Where it comes from</th><th>Set on</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="note" id="data-file-full"></p>
+    <p class="note">One JSON file on this machine, written with owner-only permissions. It holds karigars' names, phone numbers and what each is owed. Nothing leaves this machine: the interface is served from the binary, the tool binds to the loopback address, and it makes <strong>no outbound network call of any kind</strong>. Back it up by copying that one file — and keep the copy somewhere only the people who run the unit's payments can read.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# the built binary
+/embroidery-stitch-count-pricing-zari
+/embroidery-stitch-count-pricing-zari.exe
+
+# the register — karigars' names, phone numbers and what they are owed.
+# Never commit it.
+*-data.json
+*-data.json.tmp-*
+slip-*.txt
+
+# scratch space for local runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
